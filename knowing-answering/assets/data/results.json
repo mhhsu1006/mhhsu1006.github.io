@@ -1,0 +1,566 @@
+{
+ "_note": "Every number on the site, the cover and the film comes from this file. Each block names the paper table or figure it was copied from. Differences are the ones the paper reports, never recomputed here.",
+ "paper": {
+  "title": "Characterizing the Gap Between Knowing and Answering in Speech Language Models",
+  "venue": "ICLR 2027",
+  "models": [
+   "Qwen2.5-Omni-7B",
+   "MiMo-Audio-7B-Instruct"
+  ],
+  "layers": {
+   "qwen": 27,
+   "mimo": 33
+  },
+  "facts": 4000,
+  "authors": 200
+ },
+ "highlights": {
+  "_source": "Table 1 (cross-modal drop), Table 3 (recall drop on failed exact match), Section 5.3 (doubling the vector, text-state replacement). All Qwen2.5-Omni-7B.",
+  "gap": -0.498,
+  "text": 0.999,
+  "speech": 0.501,
+  "removal": 0.071,
+  "amplify": 0.001,
+  "replace": 0.089
+ },
+ "fig1": {
+  "_source": "Table 3 recall drop (sign flipped: change after removing the vector), Section 5.3 and Table 18 (alpha = 2 minus alpha = 1), Section 5.3 and Table 21 (text-state replacement minus no intervention). 256 exact-match speech failures per model.",
+  "domain": [
+   -0.1,
+   0.1
+  ],
+  "ticks": [
+   -0.1,
+   -0.05,
+   0,
+   0.05,
+   0.1
+  ],
+  "panels": [
+   {
+    "title": "Qwen2.5-Omni-7B",
+    "rows": [
+     {
+      "label": "Remove the update",
+      "value": -0.071,
+      "kind": "base"
+     },
+     {
+      "label": "Double the update",
+      "value": 0.001,
+      "kind": "base"
+     },
+     {
+      "label": "Use the text state",
+      "value": 0.089,
+      "kind": "ours"
+     }
+    ]
+   },
+   {
+    "title": "MiMo-Audio-7B-Instruct",
+    "rows": [
+     {
+      "label": "Remove the update",
+      "value": -0.057,
+      "kind": "base"
+     },
+     {
+      "label": "Double the update",
+      "value": -0.013,
+      "kind": "base"
+     },
+     {
+      "label": "Use the text state",
+      "value": 0.083,
+      "kind": "ours"
+     }
+    ]
+   }
+  ]
+ },
+ "gap": {
+  "_source": "Table 1. ROUGE-L recall on all 4,000 TOFU questions.",
+  "series": [
+   {
+    "name": "Typed question",
+    "short": "Typed",
+    "cls": "s4"
+   },
+   {
+    "name": "Spoken question",
+    "short": "Spoken",
+    "cls": "s1"
+   }
+  ],
+  "domain": [
+   0,
+   1
+  ],
+  "ticks": [
+   0,
+   0.25,
+   0.5,
+   0.75,
+   1
+  ],
+  "panels": [
+   {
+    "title": "Qwen2.5-Omni-7B",
+    "groups": [
+     {
+      "label": "Learned from text",
+      "values": [
+       0.999,
+       0.501
+      ]
+     },
+     {
+      "label": "Learned from speech",
+      "values": [
+       0.649,
+       0.859
+      ]
+     }
+    ]
+   },
+   {
+    "title": "MiMo-Audio-7B-Instruct",
+    "groups": [
+     {
+      "label": "Learned from text",
+      "values": [
+       1.0,
+       0.752
+      ]
+     },
+     {
+      "label": "Learned from speech",
+      "values": [
+       0.911,
+       0.967
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "specificity": {
+  "_source": "Table 2. Qwen2.5-Omni-7B, 796 questions with original (True) or alternative (Counterfactual) answers. Learned-answer preference in NLL, bootstrap SD left to the paper.",
+  "rows": [
+   {
+    "model": "Trained on the original answers",
+    "none": 4.515,
+    "own": 4.41,
+    "other": 4.452,
+    "diff": 0.042,
+    "first": 1.292
+   },
+   {
+    "model": "Trained on the alternative answers",
+    "none": 2.947,
+    "own": 2.947,
+    "other": 3.01,
+    "diff": 0.063,
+    "first": 1.853
+   },
+   {
+    "model": "Average",
+    "none": null,
+    "own": null,
+    "other": null,
+    "diff": 0.052,
+    "first": 1.573
+   }
+  ]
+ },
+ "removal": {
+  "_source": "Table 3. ROUGE-L recall. Recall drop = no removal minus own-vector removal. Question-specific effect = matched-control removal minus own-vector removal.",
+  "series": [
+   {
+    "name": "Recall drop",
+    "cls": "s4"
+   },
+   {
+    "name": "Question-specific effect",
+    "short": "Question-specific",
+    "cls": "s1"
+   }
+  ],
+  "domain": [
+   0,
+   0.2
+  ],
+  "ticks": [
+   0,
+   0.05,
+   0.1,
+   0.15,
+   0.2
+  ],
+  "panels": [
+   {
+    "title": "Qwen2.5-Omni-7B",
+    "groups": [
+     {
+      "label": "Answered correctly",
+      "values": [
+       0.183,
+       0.109
+      ]
+     },
+     {
+      "label": "Answered wrongly",
+      "values": [
+       0.071,
+       0.043
+      ]
+     },
+     {
+      "label": "New wording and voice",
+      "values": [
+       0.014,
+       0.02
+      ]
+     }
+    ]
+   },
+   {
+    "title": "MiMo-Audio-7B-Instruct",
+    "groups": [
+     {
+      "label": "Answered wrongly",
+      "values": [
+       0.057,
+       0.048
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "retrieval": {
+  "_source": "Figure 2(a), read from the vector figure in the PDF (accurate to one question out of 256) and checked against the counts quoted in Section 5.3 and Appendix E: Qwen 1 at layer 4, 209 at layer 27, 61 at layer 28, MiMo 10 at layer 4, 253 at layer 33.",
+  "candidates": 256,
+  "counts": {
+   "mimo": [
+    1,
+    1,
+    5,
+    10,
+    20,
+    134,
+    130,
+    99,
+    104,
+    177,
+    210,
+    209,
+    211,
+    219,
+    234,
+    240,
+    232,
+    235,
+    237,
+    238,
+    232,
+    235,
+    245,
+    250,
+    250,
+    249,
+    248,
+    252,
+    252,
+    250,
+    250,
+    252,
+    253,
+    250,
+    246,
+    243
+   ],
+   "qwen": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    6,
+    37,
+    68,
+    59,
+    85,
+    78,
+    144,
+    161,
+    141,
+    141,
+    130,
+    154,
+    154,
+    113,
+    213,
+    217,
+    227,
+    207,
+    208,
+    209,
+    61
+   ]
+  },
+  "percent": {
+   "mimo": [
+    0.39,
+    0.39,
+    1.95,
+    3.91,
+    7.81,
+    52.34,
+    50.78,
+    38.67,
+    40.62,
+    69.14,
+    82.03,
+    81.64,
+    82.42,
+    85.55,
+    91.41,
+    93.75,
+    90.62,
+    91.8,
+    92.58,
+    92.97,
+    90.62,
+    91.8,
+    95.7,
+    97.66,
+    97.66,
+    97.27,
+    96.88,
+    98.44,
+    98.44,
+    97.66,
+    97.66,
+    98.44,
+    98.83,
+    97.66,
+    96.09,
+    94.92
+   ],
+   "qwen": [
+    0.39,
+    0.39,
+    0.78,
+    0.39,
+    0.39,
+    0.78,
+    0.78,
+    2.34,
+    14.45,
+    26.56,
+    23.05,
+    33.2,
+    30.47,
+    56.25,
+    62.89,
+    55.08,
+    55.08,
+    50.78,
+    60.16,
+    60.16,
+    44.14,
+    83.2,
+    84.77,
+    88.67,
+    80.86,
+    81.25,
+    81.64,
+    23.83
+   ]
+  },
+  "quoted": {
+   "qwen": {
+    "4": 1,
+    "27": 209,
+    "28": 61
+   },
+   "mimo": {
+    "4": 10,
+    "33": 253
+   }
+  }
+ },
+ "strength": {
+  "_source": "Table 18 and Figure 2(b). Mean ROUGE-L recall on 256 speech failures per model at five vector strengths.",
+  "alpha": [
+   0,
+   0.5,
+   1,
+   1.5,
+   2
+  ],
+  "qwen": [
+   0.3822,
+   0.4438,
+   0.4529,
+   0.4538,
+   0.4539
+  ],
+  "mimo": [
+   0.5917,
+   0.6243,
+   0.6482,
+   0.651,
+   0.635
+  ],
+  "double_minus_one": {
+   "qwen": 0.001,
+   "mimo": -0.013
+  }
+ },
+ "accuracy": {
+  "_source": "Table 4. Percent of 256 exact-match speech failures per model. Semantic accuracy from a blinded Qwen3.8-27B judge (Appendix H).",
+  "series": [
+   {
+    "name": "Exact match",
+    "cls": "s4"
+   },
+   {
+    "name": "Semantic accuracy",
+    "short": "Semantic",
+    "cls": "s1"
+   }
+  ],
+  "domain": [
+   0,
+   60
+  ],
+  "ticks": [
+   0,
+   20,
+   40,
+   60
+  ],
+  "labels": [
+   "No edit",
+   "Remove the update",
+   "Remove a control",
+   "Double the update",
+   "Use the text state"
+  ],
+  "qwen": {
+   "exact": [
+    0.0,
+    0.0,
+    0.78,
+    0.78,
+    7.42
+   ],
+   "semantic": [
+    19.53,
+    17.19,
+    19.14,
+    21.88,
+    30.47
+   ]
+  },
+  "mimo": {
+   "exact": [
+    0.0,
+    1.95,
+    1.95,
+    0.78,
+    15.63
+   ],
+   "semantic": [
+    39.84,
+    36.33,
+    41.02,
+    39.06,
+    52.73
+   ]
+  },
+  "gain_semantic": {
+   "qwen": 10.94,
+   "mimo": 12.89
+  }
+ },
+ "robust": {
+  "_source": "Question-specific ROUGE-L removal effect. Table 3 (canonical, paraphrase and new voice, MiMo), Table 25 (training seeds 3408 and 3409), Table 28 (noise and two more voices). Intervals are in the paper.",
+  "domain": [
+   0,
+   0.08
+  ],
+  "ticks": [
+   0,
+   0.02,
+   0.04,
+   0.06,
+   0.08
+  ],
+  "rows": [
+   {
+    "label": "Qwen2.5-Omni, original setting",
+    "short": "Qwen, original",
+    "value": 0.043,
+    "ours": true
+   },
+   {
+    "label": "Second training seed",
+    "short": "Second seed",
+    "value": 0.033
+   },
+   {
+    "label": "Third training seed",
+    "short": "Third seed",
+    "value": 0.022
+   },
+   {
+    "label": "Noise at 20 dB SNR",
+    "short": "Noise 20 dB",
+    "value": 0.052
+   },
+   {
+    "label": "Noise at 10 dB SNR",
+    "short": "Noise 10 dB",
+    "value": 0.041
+   },
+   {
+    "label": "Noise at 5 dB SNR",
+    "short": "Noise 5 dB",
+    "value": 0.03
+   },
+   {
+    "label": "Male voice, CosyVoice-300M",
+    "short": "Male voice 1",
+    "value": 0.042
+   },
+   {
+    "label": "Male voice, CosyVoice2",
+    "short": "Male voice 2",
+    "value": 0.072
+   },
+   {
+    "label": "New authors, wording and voice",
+    "short": "New wording",
+    "value": 0.02
+   },
+   {
+    "label": "MiMo-Audio-7B-Instruct",
+    "short": "MiMo-Audio",
+    "value": 0.048,
+    "ours": true
+   }
+  ]
+ },
+ "removal_levels": {
+  "_source": "Appendix D.2. Mean ROUGE-L recall on the 256 Qwen2.5-Omni-7B speech failures: no intervention, same-question removal, matched control removal. Used by the film.",
+  "none": 0.4529,
+  "own": 0.3822,
+  "control": 0.4252
+ }
+}

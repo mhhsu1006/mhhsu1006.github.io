@@ -1,0 +1,68 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:05.415
+Characterizing the gap between knowing
+and answering in speech language models.
+
+00:00:07.015 --> 00:00:11.004
+Teach a speech language model
+a new fact, using text only.
+
+00:00:14.804 --> 00:00:17.343
+Type the question, and it answers correctly.
+
+00:00:19.701 --> 00:00:23.029
+Ask the same question aloud,
+and the answer is wrong.
+
+00:00:23.329 --> 00:00:25.527
+Did the fact ever reach the speech side?
+
+00:00:27.027 --> 00:00:31.955
+We play the same spoken question to the
+model before and after text fine-tuning.
+
+00:00:32.255 --> 00:00:36.450
+The difference between the two hidden
+states is the speech-update vector:
+
+00:00:36.450 --> 00:00:39.209
+what text learning changed in speech processing.
+
+00:00:39.509 --> 00:00:44.715
+Then we edit that one state. Remove the
+vector, amplify it, or swap in the text state.
+
+00:00:46.215 --> 00:00:49.095
+Start with questions the model already gets wrong.
+
+00:00:49.395 --> 00:00:55.347
+Remove the vector, and the answers
+get worse. Recall falls by 0.071.
+
+00:00:55.647 --> 00:00:58.975
+A vector of the same size from
+another question hurts less.
+
+00:00:59.275 --> 00:01:03.264
+So the knowledge is there, and it
+is at work, even in a wrong answer.
+
+00:01:04.764 --> 00:01:11.143
+Is the update simply too weak? Double
+it, and recall barely moves: plus 0.001.
+
+00:01:11.443 --> 00:01:18.525
+Replace the speech state with the text state for
+the same question, and recall rises by 0.089.
+
+00:01:18.825 --> 00:01:21.407
+A second model family shows the same pattern.
+
+00:01:23.007 --> 00:01:26.851
+A failed spoken answer does not
+mean the knowledge is missing.
+
+00:01:26.851 --> 00:01:30.943
+The gap lies in the wider mismatch
+between speech and text states.
